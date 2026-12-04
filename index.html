@@ -259,6 +259,38 @@
 
   <div class="rope"></div>
 
+  <!-- ===== SPECIAL EVENTS ===== -->
+  <section id="event" aria-labelledby="event-heading">
+    <div class="container">
+      <p class="section-eyebrow">Mark Your Calendar</p>
+      <h2 id="event-heading">Special Events</h2>
+
+      <div class="event-grid">
+        <article class="event-card" data-expires="2027-01-21T00:00:00-05:00">
+          <h3>Erik's Church, Windham</h3>
+          <p>Wednesday, January 20, 2027</p>
+          <a href="./images/RodeoSwingMaine-EriksChurch-20Jan2027-v2.png" target="_blank" rel="noopener">
+            <img class="flyer-image" src="./images/RodeoSwingMaine-EriksChurch-20Jan2027-v2.png"
+                alt="Flyer for Rodeo Swing Maine at Erik's Church, Windham, January 20, 2027">
+          </a>
+          <a class="btn btn-primary" href="./images/RodeoSwingMaine-EriksChurch-20Jan2027-v2.png" target="_blank" rel="noopener">View Flyer</a>
+        </article>
+
+        <article class="event-card" data-expires="2027-02-05T00:00:00-05:00">
+          <h3>Skip's Lounge, Buxton</h3>
+          <p>Thursday, February 4, 2027</p>
+          <a href="./images/RodeoSwingMaine-SkipsLounge-04Feb2027-v2.png" target="_blank" rel="noopener">
+            <img class="flyer-image" src="./images/RodeoSwingMaine-SkipsLounge-04Feb2027-v2.png"
+                alt="Flyer for Rodeo Swing Maine at Skip's Lounge, Buxton, February 4, 2027">
+          </a>
+          <a class="btn btn-primary" href="./images/RodeoSwingMaine-SkipsLounge-04Feb2027-v2.png" target="_blank" rel="noopener">View Flyer</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="rope"></div>
+
     <!-- ===== TIKTOK ===== -->
   <!--
     HOW TO UPDATE VIDEOS:
@@ -421,6 +453,18 @@
           <p>Free water is available all night. No outside drinks, please. There places to stash handbags, jackets, and boots so you're not dancing around them.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <div class="rope"></div>
+
+  <!-- ===== PRIVATE LESSONS ===== -->
+  <section id="private" aria-labelledby="private-heading">
+    <div class="container">
+      <p class="section-eyebrow">Learn at Your Pace</p>
+      <h2 id="private-heading">Private Lessons</h2>
+      <p>Private lessons are available, with multiple instructors to choose from. Pricing depends on location.</p>
+      <p>To inquire, email us at <a href="mailto:howdy@rodeoswing.com?subject=Private%20Lesson%20Inquiry">howdy@rodeoswing.com</a>.</p>
     </div>
   </section>
 
@@ -770,6 +814,18 @@
           footerVideo.pause();
         }
       }, { rootMargin: '400px 0px' }).observe(footer);
+    }
+
+    const eventSection = document.getElementById('event');
+    if (eventSection) {
+      eventSection.querySelectorAll('.event-card').forEach(card => {
+        if (Date.now() >= Date.parse(card.dataset.expires)) card.remove();
+      });
+      if (!eventSection.querySelector('.event-card')) {
+        eventSection.nextElementSibling.remove(); // rope divider
+        eventSection.remove();
+        document.querySelector('a[href="#event"]').parentElement.remove();
+      }
     }
   </script>
 

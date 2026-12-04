@@ -240,6 +240,30 @@ nav {
   display: inline-block;
 }
 
+/* ===== Special Events ===== */
+#event { background: var(--gold); padding-top: 3rem; padding-bottom: 3rem; text-align: center; }
+#event p, #event .section-eyebrow { color: var(--teal-dark); }
+.event-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 2rem;
+}
+.event-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 300px);
+}
+.event-card h3 { font-family: 'Rye', serif; color: var(--teal-dark); font-size: 1.3rem; }
+.event-card .btn { margin-top: auto; }
+.event-card .flyer-image { width: 100%; margin-bottom: 1.2rem; }
+
+/* ===== Private Lessons ===== */
+#private { background: #fff; text-align: center; }
+#private a { color: var(--teal); font-weight: 700; }
+
 /* ===== Section shared ===== */
 section {
   padding: 5rem 1.5rem;
